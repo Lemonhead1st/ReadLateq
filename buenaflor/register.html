@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ReadLate</title>
+    <link rel="stylesheet" href="registration-style.css">
+</head>
+<body>
+    <div class="register-container">
+        <h2>Create Account</h2>
+        <form id="register-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" name="full_name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" name="user_password" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="reg-confirm" name="confirm_password" required>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+
+    <script src="js-auth.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm').value;
+            
+            console.log('Registration attempt:', username);
+            
+            // Validation
+            if (!username || !password || !confirmPassword) {
+                alert('Please fill in all fields!');
+                return;
+            }
+            
+            if (username.length < 3) {
+                alert('Username must be at least 3 characters long!');
+                return;
+            }
+            
+            if (password.length < 4) {
+                alert('Password must be at least 4 characters long!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Register user
+            const result = auth.register(username, password);
+            alert(result.message);
+            
+            if (result.success) {
+                window.location.href = 'home.html';
+            }
+        });
+
+        // Check if user is already logged in
+        if (auth.checkLoginStatus()) {
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>
